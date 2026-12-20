@@ -28,7 +28,7 @@
 .rm .btn svg { width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
 
 /* ---------- nav (overlays hero) ---------- */
-.rm .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; max-width: 1600px; margin: 0 auto; transition: background .5s, backdrop-filter .5s, border-color .5s, height .5s; height: calc(var(--u) * 44); display: flex; align-items: center; padding: 0 calc(var(--u) * 19) 0 calc(var(--u) * 18); }
+.rm .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; max-width: 1600px; margin: 0 auto; transition: background .35s, border-color .35s; height: calc(var(--u) * 44); display: flex; align-items: center; padding: 0 calc(var(--u) * 19) 0 calc(var(--u) * 18); }
 .rm .brand { display: flex; align-items: center; gap: calc(var(--u) * 8); }
 .rm .brand img { width: calc(var(--u) * 20); }
 .rm .brand span { display: grid; font: 500 calc(var(--u) * 14.5)/1 var(--serif); letter-spacing: .2em; color: #f1ece6; }
@@ -180,13 +180,13 @@
 .rm .credits { font: 400 calc(var(--u) * 4)/1.5 var(--sans); color: #4e4945; padding: calc(var(--u) * 4) calc(var(--u) * 37) calc(var(--u) * 8); border-top: 1px solid var(--line); }
 
 /* ---------- motion ---------- */
-.rm [data-reveal] { transition: opacity 1s cubic-bezier(.2,.7,.2,1), translate 1.1s cubic-bezier(.2,.7,.2,1), rotate 1.3s cubic-bezier(.2,.7,.2,1), scale 1.2s cubic-bezier(.2,.7,.2,1), clip-path 1.3s cubic-bezier(.7,0,.2,1); }
+.rm [data-reveal] { transition: opacity .7s cubic-bezier(.2,.7,.2,1), translate .75s cubic-bezier(.2,.7,.2,1), rotate .8s cubic-bezier(.2,.7,.2,1), scale .75s cubic-bezier(.2,.7,.2,1), clip-path .9s cubic-bezier(.7,0,.2,1); }
 .rm [data-reveal]:not(.in) { opacity: 0; }
 .rm [data-reveal="up"]:not(.in) { translate: 0 40px; }
 .rm [data-reveal="left"]:not(.in) { translate: -60px 0; rotate: y 28deg; }
 .rm [data-reveal="right"]:not(.in) { translate: 60px 0; rotate: y -28deg; }
 .rm [data-reveal="zoom"]:not(.in) { scale: .92; }
-.rm [data-reveal="drive"] { transition: opacity .8s ease, translate 1.6s cubic-bezier(.16,.84,.24,1); }
+.rm [data-reveal="drive"] { transition: opacity .6s ease, translate 1s cubic-bezier(.16,.84,.24,1); }
 .rm [data-reveal="drive"]:not(.in) { translate: 45% 0; }
 .rm [data-reveal="clip"] { opacity: 1 !important; }
 .rm [data-reveal="clip"]:not(.in) { clip-path: inset(0 calc(100% - 1px) 0 0); }
@@ -229,9 +229,8 @@
 .rm .inquire form { transform: perspective(1400px) rotateX(calc(var(--c, 0) * 12deg)); transform-origin: 50% 0; }
 
 /* hover tilt */
-.rm [data-tilt] { position: relative; transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: opacity 1s cubic-bezier(.2,.7,.2,1), translate 1.1s cubic-bezier(.2,.7,.2,1), rotate 1.3s cubic-bezier(.2,.7,.2,1), scale 1.2s, transform .6s cubic-bezier(.2,.7,.2,1), border-color .4s !important; }
-.rm [data-tilt].tilting { transition: opacity 1s, translate 1.1s, rotate 1.3s, transform .08s linear, border-color .4s !important; }
+.rm [data-tilt] { position: relative; transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.rm [data-tilt].tilting { transition: opacity .7s, translate .75s, rotate .8s, transform .08s linear, border-color .4s !important; }
 .rm [data-tilt]::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .4s;
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 50%); mix-blend-mode: soft-light; }
 .rm [data-tilt].tilting::after { opacity: 1; }
@@ -241,15 +240,14 @@
 /* ================= "Redsun" style transitions ================= */
 /* frosted glass nav once you leave the top */
 .rm .nav { border-bottom: 1px solid transparent; }
-.rm .nav.glass { background: rgba(10,10,12,.55); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-bottom-color: rgba(255,255,255,.07); }
+.rm .nav.glass { background: rgba(10,10,12,.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom-color: rgba(255,255,255,.07); }
 
 /* blur-to-sharp reveals (soft, like the reference) */
-.rm [data-reveal]:not([data-reveal="drive"]):not([data-reveal="clip"]) { transition-property: opacity, translate, rotate, scale, filter, clip-path; transition-duration: 1.1s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
-.rm [data-reveal]:not([data-reveal="drive"]):not([data-reveal="clip"]):not(.in) { filter: blur(14px); }
-.rm [data-tilt] { transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), translate 1.1s cubic-bezier(.2,.7,.2,1), rotate 1.3s cubic-bezier(.2,.7,.2,1), scale 1.2s, filter 1.1s, transform .6s cubic-bezier(.2,.7,.2,1), border-color .4s !important; }
+.rm [data-reveal]:not([data-reveal="drive"]):not([data-reveal="clip"]) { transition-property: opacity, translate, rotate, scale, filter, clip-path; transition-duration: .7s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+.rm [data-reveal]:not([data-reveal="drive"]):not([data-reveal="clip"]):not(.in) { filter: blur(6px); }
+.rm [data-tilt] { transition: opacity .7s cubic-bezier(.2,.7,.2,1), translate .75s cubic-bezier(.2,.7,.2,1), rotate .8s cubic-bezier(.2,.7,.2,1), scale .75s, filter .7s, transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s !important; }
 
 /* hero lifts away: copy fades + blurs upward, a red glow arc rises behind the car */
-.rm .hero .hero-copy { filter: blur(calc(var(--x, 0) * 10px)); }
 .rm .hero-arc { position: absolute; z-index: 1; left: 50%; top: calc(var(--u) * 250); width: calc(var(--u) * 900); height: calc(var(--u) * 900); margin-left: calc(var(--u) * -450);
   border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(10,4,5,1) 93%, rgba(255,90,60,.9) 96.5%, rgba(210,30,40,.55) 98%, transparent 100%);
@@ -260,8 +258,7 @@
 
 /* framed sections rise and flatten into place (container-scroll) */
 .rm .box.model, .rm .box.tech { transform-origin: 50% 0; will-change: transform;
-  transform: perspective(1400px) translateY(calc(max(var(--c, 0), 0) * 70px)) rotateX(calc(max(var(--c, 0), 0) * 16deg)) scale(calc(1 - max(var(--c, 0), 0) * .07));
-  border-radius: calc(max(var(--c, 0), 0) * 24px); }
+  transform: perspective(1400px) translateY(calc(max(var(--c, 0), 0) * 70px)) rotateX(calc(max(var(--c, 0), 0) * 16deg)) scale(calc(1 - max(var(--c, 0), 0) * .07)); }
 .rm .perf { transform: translateY(calc(max(var(--c, 0), 0) * 40px)); }
 
 /* gallery tiles: caption panel slides up on hover */
@@ -282,7 +279,7 @@
 /* hero: copy lifts, supporting lines blur away, car drives toward you, arc rises.
    The tagline only lifts: it stays solid for as long as it is on screen. */
 .rm .scene-hero .hero .hero-copy { transform: translate3d(0, calc(var(--p, 0) * -150px), 0); opacity: 1; filter: none; }
-.rm .scene-hero .hero .hero-copy > :not(h1) { opacity: calc(1 - var(--p, 0) * 1.5); filter: blur(calc(var(--p, 0) * 12px)); }
+.rm .scene-hero .hero .hero-copy > :not(h1) { opacity: calc(1 - var(--p, 0) * 1.5); }
 .rm .scene-hero .hero .hero-car { transform-origin: 50% 85%;
   transform: perspective(1400px) translate3d(calc(var(--p, 0) * -14%), calc(var(--p, 0) * 10%), calc(var(--p, 0) * 170px)) rotateY(calc(var(--p, 0) * 12deg)); }
 .rm .scene-hero .hero .hero-reflect { transform: perspective(1400px) translate3d(calc(var(--p, 0) * -14%), calc(var(--p, 0) * 10%), calc(var(--p, 0) * 170px)) rotateY(calc(var(--p, 0) * 12deg)) scaleY(-1); }
@@ -299,7 +296,7 @@
 .rm .scene-model .model .model-reflect { --d: min(var(--p, 0) * 1.6, 1); opacity: calc(min(var(--p, 0) * 4, 1) * .25);
   transform: translateX(calc((1 - var(--d)) * 75%)) scaleY(-1); }
 .rm .scene-model .model .model-copy { --t: min(var(--p, 0) * 2.4, 1); opacity: var(--t);
-  transform: translateY(calc((1 - var(--t)) * 40px)); filter: blur(calc((1 - var(--t)) * 10px)); }
+  transform: translateY(calc((1 - var(--t)) * 40px)); }
 
 @media (prefers-reduced-motion: reduce) {
   .rm .scene-hero, .rm .scene-model { height: auto; }
@@ -308,3 +305,11 @@
   .rm .scene-model .model .model-reflect { opacity: .25; transform: scaleY(-1); }
   .rm .scene-model .model .curtain { clip-path: none; }
 }
+
+/* ================= scroll performance ================= */
+/* Everything that moves with the scroll gets its own layer, so the browser only moves
+   pixels each frame instead of repainting the photo, its shadow and filters. */
+.rm .scene-inner, .rm .hero-copy, .rm .hero-bg, .rm .model-car, .rm .model-reflect, .rm .curtain, .rm .model-copy,
+.rm .tech-img, .rm .wire, .rm .box.model, .rm .box.tech, .rm .perf, .rm .foot-film video { will-change: transform; }
+.rm .hero-bg { will-change: transform, scale; }
+html.menu-open, html.menu-open body { overflow: hidden; }

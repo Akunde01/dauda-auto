@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { useSmoothScroll, useScrollMotion, scrollTop } from './motion'
+import { ArrowRight, Menu, X } from 'lucide-react'
+import { useSmoothScroll, useScrollMotion, scrollTop, getLenis } from './motion'
 import { ModelPage, PerformancePage, TechnologyPage, BrandPage, ContactPage } from './pages'
 import { StockPage, CarPage } from './StockPages'
 import { Logo } from './icons'
@@ -8,6 +8,7 @@ import { I } from './icons'
 import './dosla.css'
 import './pages.css'
 import './stock.css'
+import './mobile.css'
 
 const routes = [
   ['Home', '/'], ['Model', '/model'], ['Performance', '/performance'], ['Technology', '/technology'],
@@ -42,23 +43,53 @@ function Brand({ tone = 'white' }) {
 
 function Nav({ route }) {
   const [glass, setGlass] = useState(false)
+  const [open, setOpen] = useState(false)
   useEffect(() => {
     const on = () => setGlass(route !== '/' || window.scrollY > 40)
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [route])
+  // Phone menu: lock the page behind it, close on Escape, and close if the screen widens.
+  useEffect(() => {
+    if (!open) return
+    const lenis = getLenis()
+    lenis?.stop()
+    document.documentElement.classList.add('menu-open')
+    const key = (e) => { if (e.key === 'Escape') setOpen(false) }
+    const wide = window.matchMedia('(min-width: 1025px)')
+    const onWide = () => { if (wide.matches) setOpen(false) }
+    window.addEventListener('keydown', key); wide.addEventListener('change', onWide)
+    return () => {
+      lenis?.start()
+      document.documentElement.classList.remove('menu-open')
+      window.removeEventListener('keydown', key); wide.removeEventListener('change', onWide)
+    }
+  }, [open])
+  const isOn = (p) => route === p || (p !== '/' && route.startsWith(p + '/'))
   return (
-    <header className={`nav${glass ? ' glass' : ''}`}>
+    <header className={`nav${glass ? ' glass' : ''}${open ? ' open' : ''}`}>
       <Brand />
-      <nav>{routes.map(([l, p]) => <a key={p} className={route === p || (p !== '/' && route.startsWith(p + '/')) ? 'on' : ''} href={`#${p}`}>{l}</a>)}</nav>
+      <nav>{routes.map(([l, p]) => <a key={p} className={isOn(p) ? 'on' : ''} href={`#${p}`}>{l}</a>)}</nav>
       <a className="btn-outline" href="#/contact">Inquire now</a>
+      <button className="nav-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+        {open ? <X /> : <Menu />}
+      </button>
+      <div className="m-menu" id="mobile-menu" hidden={!open} onClick={(e) => { if (e.target.closest('a')) setOpen(false) }}>
+        <nav aria-label="Main">
+          {routes.map(([l, p], i) => (
+            <a key={p} className={isOn(p) ? 'on' : ''} href={`#${p}`} style={{ '--i': i }}><span>{String(i + 1).padStart(2, '0')}</span>{l}</a>
+          ))}
+        </nav>
+        <a className="btn" href="#/contact">Inquire now <ArrowRight /></a>
+        <p className="m-menu-foot">Lagos · Abuja · Delivered nationwide</p>
+      </div>
     </header>
   )
 }
 
 // Muted looping clip (cut from the GT3 RS film in downloads/, see docs/IMAGE-WORKFLOWS.md).
 // Plays only while on screen; reduced-motion users get the still poster.
-function LoopVideo({ name, className }) {
+function LoopVideo({ name, className, preload = 'metadata' }) {
   const ref = useRef(null)
   useEffect(() => {
     const v = ref.current
@@ -69,7 +100,7 @@ function LoopVideo({ name, className }) {
     return () => io.disconnect()
   }, [])
   return (
-    <video ref={ref} className={className} autoPlay muted loop playsInline preload="auto" poster={`/video/${name}.jpg`} aria-hidden="true">
+    <video ref={ref} className={className} autoPlay muted loop playsInline preload={preload} poster={`/video/${name}.jpg`} aria-hidden="true">
       <source src={`/video/${name}-720.mp4`} type="video/mp4" media="(max-width: 760px)" />
       <source src={`/video/${name}.webm`} type="video/webm" />
       <source src={`/video/${name}.mp4`} type="video/mp4" />
@@ -170,7 +201,7 @@ function Home() {
       <div className="scene scene-hero" data-pin><div className="scene-inner">
       <section className="hero intro">
         {/* hero film: 0:40-0:47.55 of the GT3 RS source (headlight, wing, profile) */}
-        <div className="hero-bg"><LoopVideo name="hero-gt3" className="hero-video" /></div>
+        <div className="hero-bg"><LoopVideo name="hero-gt3" className="hero-video" preload="auto" /></div>
         <div className="hero-copy">
           <p className="eyebrow">Lagos · Abuja <i /></p>
           <h1>BORN IN LAGOS.<br /><em>CURATED TO</em><br /><b>INSPIRE.</b></h1>
@@ -202,8 +233,8 @@ function Home() {
       <div className="scene scene-model" data-pin><div className="scene-inner">
       <section className="box model">
         <div className="curtain" />
-        <img className="model-car" src="/img/car-side.png" alt="IL CORSA in profile" />
-        <img className="model-reflect" src="/img/car-side.png" alt="" aria-hidden="true" />
+        <img className="model-car" src="/img/car-side.png" alt="IL CORSA in profile" decoding="async" />
+        <img className="model-reflect" src="/img/car-side.png" alt="" aria-hidden="true" decoding="async" />
         <div className="model-copy">
           <p className="kicker red">THE DEBUT MODEL <i /></p>
           <h2>IL CORSA</h2>
@@ -216,7 +247,7 @@ function Home() {
       </div></div>
 
       <section className="box tech light" data-s3d>
-        <div className="tech-img-wrap" data-reveal="clip"><img className="tech-img" src="/img/interior.jpg" alt="Red leather cockpit" /></div>
+        <div className="tech-img-wrap" data-reveal="clip"><img className="tech-img" src="/img/interior.jpg" alt="Red leather cockpit" loading="lazy" decoding="async" /></div>
         <div className="tech-copy" data-reveal="right" data-delay="150">
           <p className="kicker red">TECHNOLOGY MEETS ARTISTRY</p>
           <h2>INTELLIGENCE<br />IN EVERY <b>DETAIL</b></h2>
